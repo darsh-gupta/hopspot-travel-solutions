@@ -1,12 +1,10 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Services from "@/components/sections/Services";
-import B2BSolutions from "@/components/sections/B2BSolutions";
 import WhyHopspot from "@/components/sections/WhyHopspot";
-import LuxuryTravelers from "@/components/sections/LuxuryTravelers";
-import Trust from "@/components/sections/Trust";
-import Contact from "@/components/sections/Contact";
+import Perks from "@/components/sections/Perks";
+import Partners from "@/components/sections/Partners";
+import HowItWorks from "@/components/sections/HowItWorks";
+import Testimonials from "@/components/sections/Testimonials";
 import Footer from "@/components/layout/Footer";
 
 const Index = () => {
@@ -15,13 +13,11 @@ const Index = () => {
       <Navbar />
       <main>
         <Hero />
-        <About />
-        <Services />
-        <B2BSolutions />
         <WhyHopspot />
-        <LuxuryTravelers />
-        <Trust />
-        <Contact />
+        <Perks />
+        <Partners />
+        <HowItWorks />
+        <Testimonials />
       </main>
       <Footer />
     </div>
