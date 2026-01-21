@@ -1,113 +1,57 @@
-import { MapPin, Mail, Phone, Linkedin, Instagram, Facebook } from "lucide-react";
+import { Phone, Mail, MessageCircle } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-
-  const footerLinks = {
-    services: [
-      { label: "Flights", href: "#services" },
-      { label: "Hotels", href: "#services" },
-      { label: "Transfers", href: "#services" },
-      { label: "Airport Services", href: "#services" },
-    ],
-    company: [
-      { label: "About Us", href: "#about" },
-      { label: "Careers", href: "#" },
-      { label: "Press", href: "#" },
-      { label: "Blog", href: "#" },
-    ],
-    support: [
-      { label: "Contact", href: "#contact" },
-      { label: "FAQs", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "Privacy Policy", href: "#" },
-    ],
-  };
+  const whatsappLink = "https://wa.me/916291439202?text=Hi%20HopSpot!%20I%27d%20like%20to%20get%20a%20better%20travel%20deal.";
 
   return (
     <footer className="bg-primary text-primary-foreground">
       {/* Main Footer */}
       <div className="container mx-auto px-6 py-16">
-        <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Brand */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <div className="p-2 rounded-lg bg-accent/20">
-                <MapPin className="w-5 h-5 text-accent" />
-              </div>
-              <div>
-                <span className="text-xl font-serif font-bold">Hopspot</span>
-                <p className="text-[10px] tracking-[0.2em] uppercase text-primary-foreground/60 -mt-0.5">
-                  Travel Technologies
-                </p>
-              </div>
-            </div>
+            <h3 className="text-2xl font-display font-bold mb-4">HopSpot</h3>
             <p className="text-primary-foreground/70 mb-6 max-w-sm leading-relaxed">
-              Redefining travel for individuals and enterprises through technology, 
-              partnerships, and white-glove service.
+              Travel Luxury. Pay Economy. Access exclusive unpublished rates on flights and hotels with our insider deals.
             </p>
-            <div className="flex gap-4">
-              <a href="#" className="p-2 rounded-lg bg-primary-foreground/10 hover:bg-accent/20 transition-colors">
-                <Linkedin className="w-4 h-4" />
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 bg-[#25D366] rounded-full text-white font-semibold text-sm hover:bg-[#128C7E] transition-colors"
+            >
+              <MessageCircle className="w-5 h-5" />
+              Chat on WhatsApp
+            </a>
+          </div>
+
+          {/* Contact */}
+          <div>
+            <h4 className="font-display font-semibold mb-5">Bookings & Support</h4>
+            <div className="space-y-4">
+              <a href="tel:+916291439202" className="flex items-center gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                <Phone className="w-5 h-5" />
+                <span>6291439202</span>
               </a>
-              <a href="#" className="p-2 rounded-lg bg-primary-foreground/10 hover:bg-accent/20 transition-colors">
-                <Instagram className="w-4 h-4" />
+              <a href="mailto:Darsh.gupta@hopspot.in" className="flex items-center gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                <Mail className="w-5 h-5" />
+                <span>Darsh.gupta@hopspot.in</span>
               </a>
-              <a href="#" className="p-2 rounded-lg bg-primary-foreground/10 hover:bg-accent/20 transition-colors">
-                <Facebook className="w-4 h-4" />
+              <a href="mailto:hopspot.in@gmail.com" className="flex items-center gap-3 text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                <Mail className="w-5 h-5" />
+                <span>hopspot.in@gmail.com</span>
               </a>
             </div>
           </div>
 
-          {/* Services */}
+          {/* Founders */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-5">Services</h4>
-            <ul className="space-y-3">
-              {footerLinks.services.map((link) => (
-                <li key={link.label}>
-                  <a 
-                    href={link.href} 
-                    className="text-primary-foreground/70 hover:text-accent transition-colors text-sm"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-5">Company</h4>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.label}>
-                  <a 
-                    href={link.href} 
-                    className="text-primary-foreground/70 hover:text-accent transition-colors text-sm"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Support */}
-          <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider mb-5">Support</h4>
-            <ul className="space-y-3">
-              {footerLinks.support.map((link) => (
-                <li key={link.label}>
-                  <a 
-                    href={link.href} 
-                    className="text-primary-foreground/70 hover:text-accent transition-colors text-sm"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <h4 className="font-display font-semibold mb-5">Founded By</h4>
+            <div className="space-y-3">
+              <p className="text-primary-foreground/70">Chetan Kothari</p>
+              <p className="text-primary-foreground/70">Darsh Gupta</p>
+            </div>
           </div>
         </div>
       </div>
@@ -116,11 +60,12 @@ const Footer = () => {
       <div className="border-t border-primary-foreground/10">
         <div className="container mx-auto px-6 py-6 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-sm text-primary-foreground/50">
-            © {currentYear} Hopspot Travel Technologies LLP. All rights reserved.
+            © {currentYear} Hopspot Travel Technologies. All rights reserved.
           </p>
-          <p className="text-sm text-primary-foreground/50">
-            Your Trip. Your Way.
-          </p>
+          <div className="flex gap-6 text-sm text-primary-foreground/50">
+            <a href="#" className="hover:text-primary-foreground transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-primary-foreground transition-colors">Terms of Service</a>
+          </div>
         </div>
       </div>
     </footer>

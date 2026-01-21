@@ -1,125 +1,61 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Menu, X, MapPin } from "lucide-react";
-import { HeroButton } from "@/components/ui/HeroButton";
+import { Phone, MessageCircle } from "lucide-react";
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const whatsappLink = "https://wa.me/916291439202?text=Hi%20HopSpot!%20I%27d%20like%20to%20get%20a%20better%20travel%20deal.";
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 20);
     };
+
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  const navLinks = [
-    { label: "Services", href: "#services" },
-    { label: "For Business", href: "#b2b" },
-    { label: "Luxury Travel", href: "#luxury" },
-    { label: "About", href: "#about" },
-    { label: "Contact", href: "#contact" },
-  ];
 
   return (
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        isScrolled
-          ? "bg-card/95 backdrop-blur-md shadow-soft py-3"
-          : "bg-transparent py-6"
+      transition={{ duration: 0.5 }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? "bg-background/95 backdrop-blur-md shadow-md border-b border-border/50"
+          : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center gap-2 group">
-          <div className={`p-2 rounded-lg transition-all duration-300 ${
-            isScrolled ? "bg-primary" : "bg-primary-foreground/10"
-          }`}>
-            <MapPin className={`w-5 h-5 ${isScrolled ? "text-accent" : "text-accent"}`} />
-          </div>
-          <div className="flex flex-col">
-            <span className={`text-xl font-serif font-bold tracking-tight transition-colors ${
-              isScrolled ? "text-primary" : "text-primary-foreground"
-            }`}>
-              Hopspot
+      <div className="container mx-auto px-6">
+        <nav className="flex items-center justify-between h-16 md:h-20">
+          {/* Logo */}
+          <a href="/" className="flex items-center gap-2">
+            <span className="text-xl md:text-2xl font-display font-bold text-foreground">
+              HopSpot
             </span>
-            <span className={`text-[10px] tracking-[0.2em] uppercase font-medium -mt-1 ${
-              isScrolled ? "text-muted-foreground" : "text-primary-foreground/60"
-            }`}>
-              Travel Technologies
-            </span>
-          </div>
-        </a>
+          </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1">
-          {navLinks.map((link) => (
+          {/* Right Side */}
+          <div className="flex items-center gap-4">
             <a
-              key={link.label}
-              href={link.href}
-              className={`px-4 py-2 text-sm font-medium transition-all duration-300 rounded-lg ${
-                isScrolled
-                  ? "text-muted-foreground hover:text-primary hover:bg-muted"
-                  : "text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10"
-              }`}
+              href="tel:+916291439202"
+              className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
-              {link.label}
+              <Phone className="w-4 h-4" />
+              <span className="font-medium">6291439202</span>
             </a>
-          ))}
+            <a
+              href={whatsappLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-[#25D366] text-white rounded-full font-medium text-sm hover:bg-[#128C7E] transition-colors"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span className="hidden sm:inline">WhatsApp</span>
+            </a>
+          </div>
         </nav>
-
-        {/* CTA Button */}
-        <div className="hidden lg:block">
-          <HeroButton
-            variant={isScrolled ? "primary" : "primary"}
-            size="sm"
-            className={isScrolled ? "" : "shadow-gold"}
-          >
-            Plan Your Journey
-          </HeroButton>
-        </div>
-
-        {/* Mobile Menu Toggle */}
-        <button
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className={`lg:hidden p-2 rounded-lg transition-colors ${
-            isScrolled ? "text-primary" : "text-primary-foreground"
-          }`}
-        >
-          {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-        </button>
       </div>
-
-      {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          className="lg:hidden absolute top-full left-0 right-0 bg-card/98 backdrop-blur-md shadow-elevated border-t border-border"
-        >
-          <nav className="container mx-auto px-6 py-6 flex flex-col gap-2">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="px-4 py-3 text-foreground hover:bg-muted rounded-lg transition-colors font-medium"
-              >
-                {link.label}
-              </a>
-            ))}
-            <HeroButton variant="primary" className="mt-4">
-              Plan Your Journey
-            </HeroButton>
-          </nav>
-        </motion.div>
-      )}
     </motion.header>
   );
 };
